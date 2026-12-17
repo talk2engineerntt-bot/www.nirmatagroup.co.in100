@@ -25,6 +25,7 @@ import {
   EMAIL,
   GALLERY,
   GST,
+  HISTORY,
   MISSION,
   MODELS,
   NAV,
@@ -388,7 +389,18 @@ export function HomePage({ section }: { section?: DeskId }) {
           </div>
         </div>
         <nav aria-label="Service desks">
-          <div className="mx-auto flex max-w-6xl overflow-x-auto sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-6">
+          <div className="mx-auto flex max-w-6xl overflow-x-auto sm:grid sm:grid-cols-4 sm:overflow-visible lg:grid-cols-7">
+            <a
+              href="/"
+              aria-current={section ? undefined : "page"}
+              className={`flex shrink-0 items-center justify-center whitespace-nowrap border-t px-3 py-3 text-center text-xs font-semibold leading-tight transition sm:shrink sm:whitespace-normal sm:px-2 sm:text-sm ${
+                section
+                  ? "border-line text-navy hover:bg-paper"
+                  : "border-gold bg-navy text-on-navy"
+              }`}
+            >
+              Home
+            </a>
             {NAV.map((item) => {
               const active = section === item.id;
               return (
@@ -541,6 +553,21 @@ export function HomePage({ section }: { section?: DeskId }) {
               <h3 className="mt-4 font-display text-xl font-semibold text-navy">Mission</h3>
               <p className="mt-2 leading-relaxed text-muted">{MISSION}</p>
             </article>
+          </div>
+          <div className="mt-12">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">History</p>
+            <h3 className="mt-2 font-display text-3xl font-semibold text-navy">How the practice is put together</h3>
+            <ol className="mt-6 grid gap-4 md:grid-cols-2">
+              {HISTORY.map((item, index) => (
+                <li key={item.title} className="rounded-lg border border-line bg-card p-5">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h4 className="mt-1 font-display text-xl font-semibold text-navy">{item.title}</h4>
+                  <p className="mt-2 leading-relaxed text-muted">{item.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
         </>

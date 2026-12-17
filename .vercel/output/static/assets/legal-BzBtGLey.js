@@ -1,0 +1,1 @@
+import{t as e}from"./home-1cE231oo.js";import{i as t}from"./index-XKL-gnPm.js";var n=t();function r(){return(0,n.jsx)(e,{section:`legal`})}export{r as component};

@@ -78,6 +78,25 @@ export const ABOUT_PARAS = [
 
 export const ABOUT_CLOSE = "One team. Multiple disciplines. Across Karnataka. One unified approach to getting things done.";
 
+export const HISTORY = [
+  {
+    title: "A Belagavi practice",
+    text: "Nirmata Group works from Belagavi, on Sambra Airport Main Road, Mutaga. The practice brings engineers, contractors and legal advisors into one office, so a project is not split across different firms.",
+  },
+  {
+    title: "Works across Karnataka",
+    text: "The team takes up government, institutional and private projects in Belagavi and in other cities of Karnataka. Clients include PWD, BUDA, the City Corporation, the Tourism Department, smart-city programmes and private developers.",
+  },
+  {
+    title: "From the drawing to the court file",
+    text: "The work began with surveying, design, estimation and site execution. Legal work sits with the same team: construction contracts, arbitration, documents and personal court matters, so the people who build also keep the record.",
+  },
+  {
+    title: "Inchara, with the women's groups",
+    text: "Alongside the construction practice, Nirmata Group supports Inchara Organic Home Products. Women's self-help groups in Belagavi and nearby districts prepare spices, millets, oil, personal care, home care and pooja items in small batches.",
+  },
+] as const;
+
 export const ABOUT_ROLES = [
   {
     title: "Engineers",
