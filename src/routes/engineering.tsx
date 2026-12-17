@@ -8,7 +8,7 @@ export const Route = createFileRoute("/engineering")({
       { title: "Engineering Services · Nirmata Group" },
       {
         name: "description",
-        content: "Surveying, soil testing, planning, DPR, design, estimation and consultation.",
+        content: "Line estimate, surveying, soil test, DPR, planning, design, drawing and detailed estimate, consultation, PMC, material testing and lab testing.",
       },
     ],
   }),

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/construction")({
       { title: "Construction Services · Nirmata Group" },
       {
         name: "description",
-        content: "Sub contract, item rate, back to back, manpower and machinery.",
+        content: "Site works in sequence: enabling, setting out, foundation, buildings, roads, drainage, services and landscaping.",
       },
     ],
   }),

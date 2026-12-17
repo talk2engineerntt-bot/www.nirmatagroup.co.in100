@@ -2,12 +2,58 @@ import { useEffect, useState } from "react";
 import { PHONE_LINES, PRODUCT_RANGE } from "@/lib/content";
 import { loadShopData, saveShopData } from "@/lib/shop-auth";
 
-const productLine = PHONE_LINES.find((line) => line.title.startsWith("SAKHI"));
+const DETAILS: Record<string, string> = {
+  "Turmeric Powder": "Ground turmeric for the daily pot.",
+  "Red Chilli Powder": "Dried red chilli, ground for cooking.",
+  "Coriander Powder": "Coriander seed, ground fine.",
+  "Garam Masala": "A warm spice blend for curries and rice.",
+  "Sambar Powder": "Lentil-stew masala for sambar.",
+  "Rasam Powder": "Spice mix for rasam.",
+  "Biryani Masala": "Whole-spice blend for biryani and pulao.",
+  "Cumin Powder": "Jeera, ground for tempering and gravies.",
+  "Coconut Powder": "Dried coconut, ground for chutney and curry.",
+  "Millet Mix": "A mix of millets for porridge and batter.",
+  "Ragi": "Finger millet, for mudde, dosa and malt.",
+  "Ragi Malt": "Ragi flour ready to mix as a drink.",
+  "Groundnut Oil": "Pressed groundnut oil for cooking.",
+  "Sesame Oil": "Pressed sesame oil for cooking and tempering.",
+  "Herbal Bathing Soap": "A bathing bar made with herbs.",
+  "Ayurvedic Shampoo": "Hair wash made with herbs, not added chemicals.",
+  "Hair Conditioner": "A light rinse after the herbal shampoo.",
+  "Moisturising Lotion": "A simple lotion for dry skin.",
+  "Herbal Hair Oil": "Oil for the scalp, made with herbs.",
+  "Face Wash": "A mild wash for the face.",
+  "Handwash": "Hand wash for the basin.",
+  "Body Wash": "A daily body wash without added chemicals.",
+  "Aloe Vera Gel": "Aloe gel for the skin.",
+  "Perfume / Body Spray": "A light body spray.",
+  "White Phenyl": "A white phenyl for floors.",
+  "Black Phenyl": "A stronger phenyl for floors and drains.",
+  "Floor Cleaner": "Liquid cleaner for tiled and stone floors.",
+  "Toilet Cleaner": "Cleaner for the toilet bowl.",
+  "Glass Cleaner": "Cleaner for windows and glass.",
+  "Liquid Detergent": "Liquid for clothes, by hand or machine.",
+  "Washing Powder": "Powder for a regular clothes wash.",
+  "Dishwash Liquid": "Liquid for vessels and the sink.",
+  "Dishwash Bar": "A bar for scrubbing vessels.",
+  "Room Freshener": "A light freshener for the room.",
+  "Cotton Wicks (Pooja Batti)": "Cotton wicks for the lamp.",
+  "Agarbatti (Incense Sticks)": "Incense sticks for the daily pooja.",
+  "Dhoop Sticks": "Dhoop for the evening lamp.",
+  "Camphor (Kapoor)": "Camphor tablets for aarti.",
+  "Haldi Powder": "Turmeric for kumkum and the pooja plate.",
+  "Kumkum": "Kumkum for the forehead and the altar.",
+  "Pooja Oil": "Oil for the lamp.",
+  "Ghee Wicks": "Wicks prepared with ghee.",
+  "Sambrani Cups": "Sambrani cups for the dhoop stand.",
+  "Havan Samagri": "A mix of offerings for havan.",
+};
+const productLine = PHONE_LINES.find((line) => line.title.startsWith("INCHARA"));
 const CART_KEY = "sakhi-cart";
 
 function orderText(lines: { name: string; qty: number }[]) {
   const list = lines.map((line, index) => `${index + 1}. ${line.name} — Qty ${line.qty}`).join("\n");
-  return ["Hello Nirmata Group,", "", "I would like to order your SAKHI Home products.", "", list, "", "Thank you."].join(
+  return ["Hello Nirmata Group,", "", "I would like to order your INCHARA Home products.", "", list, "", "Thank you."].join(
     "\n",
   );
 }
@@ -84,8 +130,8 @@ export function ProductsPanel() {
   return (
     <div className="mt-8 grid gap-10">
       <img
-        src="/photos/products/sakhi-home.jpg"
-        alt="Nirmata Groups, SAKHI Home Products, with the women who make them"
+        src="/photos/products/inchara-home-2.webp"
+        alt="Nirmata Groups, INCHARA Home Products, with the women who make them"
         width={1100}
         height={619}
         loading="lazy"
@@ -173,6 +219,7 @@ export function ProductsPanel() {
                   />
                   <div className="flex flex-1 flex-col p-2">
                     <p className="text-sm font-semibold leading-snug text-navy">{item.name}</p>
+                    <p className="mt-1 text-xs leading-snug text-muted">{DETAILS[item.name] ?? item.note}</p>
                     {qty > 0 ? (
                       <div className="mt-2 flex items-center gap-2">
                         <button

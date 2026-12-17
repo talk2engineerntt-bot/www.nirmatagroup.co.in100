@@ -5,8 +5,8 @@ export const Route = createFileRoute("/products")({
   component: ProductsPage,
   head: () => ({
     meta: [
-      { title: "SAKHI Products · Nirmata Group" },
-      { name: "description", content: "SAKHI Products: food, pooja, home essentials, personal care and eco-friendly goods." },
+      { title: "Inchara Organic Home Products · Nirmata Group" },
+      { name: "description", content: "INCHARA Products: food, chemical-free personal care, organic home care and pooja." },
     ],
   }),
 });

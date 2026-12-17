@@ -7,7 +7,7 @@ type Line = { name: string; qty: number };
 
 function orderBody(lines: Line[]) {
   const list = lines.map((line, index) => `${index + 1}. ${line.name} — Qty ${line.qty}`).join("\n");
-  return ["Hello Nirmata Group,", "", "I would like to order your SAKHI Home products.", "", list, "", "Thank you."].join(
+  return ["Hello Nirmata Group,", "", "I would like to order your INCHARA Home products.", "", list, "", "Thank you."].join(
     "\n",
   );
 }

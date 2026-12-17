@@ -26,11 +26,10 @@ import {
   GALLERY,
   GST,
   MISSION,
+  MODELS,
   NAV,
   PHONE_LINES,
   REASONS,
-  SECTOR_FILTERS,
-  SECTORS,
   VISION,
   WEB,
   WEB_HREF,
@@ -195,7 +194,6 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export function HomePage({ section }: { section?: DeskId }) {
-  const [filter, setFilter] = useState<(typeof SECTOR_FILTERS)[number]>("All");
   const [service, setService] = useState<string>(
     (DESKS.find((item) => item.id === section) ?? DESKS[0]).items[0].title,
   );
@@ -244,8 +242,6 @@ export function HomePage({ section }: { section?: DeskId }) {
       /* ignore private-mode storage */
     }
   }, []);
-
-  const visibleSectors = SECTORS.filter((sector) => filter === "All" || sector.group === filter);
 
   function chooseService(title: string) {
     setService(title);
@@ -482,7 +478,7 @@ export function HomePage({ section }: { section?: DeskId }) {
             <figure className="relative">
               <div className="overflow-hidden rounded-lg border border-line bg-navy shadow-xl">
                 <img
-                  src="/photos/display/hero-site.jpg"
+                  src="/photos/display/hero-site.webp"
                   alt="Nirmata Group engineer, contractor and workers on a building site"
                   width={960}
                   height={540}
@@ -553,103 +549,134 @@ export function HomePage({ section }: { section?: DeskId }) {
         {section ? (
         <section id="services" className="border-b border-line bg-card" aria-labelledby="desk-heading">
           <div className="mx-auto max-w-6xl px-4 py-10 sm:py-16 lg:py-20">
+            {showingProducts ? (
+              <div className="mt-2 flex items-center gap-4">
+                <img
+                  src="/brand/inchara-mark.webp"
+                  alt="Five women of Inchara"
+                  width={512}
+                  height={512}
+                  className="h-20 w-20 shrink-0 rounded-full border border-line object-cover sm:h-24 sm:w-24"
+                />
+                <div>
+                  <h2 id="desk-heading" className="font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">
+                    Inchara Organic Home Products
+                  </h2>
+                  <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-gold-ink">By Nirmata Group</p>
+                </div>
+              </div>
+            ) : (
+              <>
             <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">
-              {showingProducts ? "Nirmata Groups" : showingTools ? "Tools" : desk.short}
+              {showingTools ? "Tools" : desk.short}
             </p>
             <h2 id="desk-heading" className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
-              {showingProducts ? "SAKHI Products" : showingTools ? "Engineering Tools" : desk.label}
+              {showingTools ? "Engineering Tools" : desk.label}
             </h2>
             <p className="mt-3 max-w-2xl text-muted">
-              {showingProducts
-                ? "Five SAKHI groups: food, pooja, home essentials, personal care and eco-friendly products."
-                : showingTools
+              {showingTools
                 ? "Tap a tool. It opens in its own window."
                 : desk.lead}
             </p>
+              </>
+            )}
+            {!showingProducts && !showingTools ? (
+              <ul className="mt-8">
+                {ABOUT_ROLES.filter((role) =>
+                  desk.id === "engineering"
+                    ? role.title === "Engineers"
+                    : desk.id === "construction"
+                      ? role.title === "Contractors"
+                      : role.title === "Legal advisors",
+                ).map((role) => (
+                  <li key={role.title} className="overflow-hidden rounded-lg border border-line bg-paper">
+                    <img
+                      src={role.image}
+                      alt={role.alt}
+                      width={1200}
+                      height={800}
+                      loading="eager"
+                      decoding="async"
+                      className="h-auto max-h-[32rem] w-full object-cover object-top"
+                    />
+                    <div className="p-4">
+                      <h3 className="font-display text-lg font-semibold text-navy">{role.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{role.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {showingProducts ? (
               <ProductsPanel />
             ) : showingTools ? (
               <EngineeringTools />
             ) : (
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {desk.items.map((item) => {
+            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {desk.items.map((item, index) => {
                 const active = service === item.title;
                 return (
-                  <li key={item.title} className={desk.id === "construction" ? "lg:col-span-1" : undefined}>
-                    <button
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => chooseService(item.title)}
-                      className={`flex h-full w-full flex-col items-start gap-3 rounded-md border px-4 py-4 text-left transition ${
-                        active ? "border-navy bg-navy text-on-navy" : "border-line bg-paper text-ink hover:border-navy/40"
-                      }`}
-                    >
-                      <span
-                        className={`flex h-11 w-11 items-center justify-center rounded-full ${
-                          active ? "bg-gold text-navy" : "bg-navy text-gold"
+                  <li key={item.title} className="overflow-hidden rounded-lg border border-line bg-paper">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt=""
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-44 w-full object-cover"
+                      />
+                    ) : null}
+                    <div className="p-4">
+                      <p className="text-xs font-semibold uppercase tracking-widest text-gold-ink">
+                        {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="mt-1 font-display text-lg font-semibold text-navy">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{item.summary}</p>
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => chooseService(item.title)}
+                        className={`mt-4 inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold ${
+                          active ? "bg-gold text-navy" : "bg-card text-navy ring-1 ring-line"
                         }`}
                       >
-                        <item.icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="text-sm font-semibold leading-snug">{item.title}</span>
-                      <span className={`text-sm leading-relaxed ${active ? "text-on-navy/80" : "text-muted"}`}>
-                        {item.summary}
-                      </span>
-                    </button>
+                        {active ? <Check className="h-4 w-4" /> : null}
+                        {active ? "In your brief" : "Add to brief"}
+                      </button>
+                    </div>
                   </li>
                 );
               })}
-            </ul>
+            </ol>
             )}
             {desk.id === "construction" && !showingTools && !showingProducts ? (
-              <div className="mt-14">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-navy">Works we execute</h3>
-                    <p className="mt-2 text-muted">Buildings, roads, drainage, utilities and land development.</p>
-                  </div>
-                  <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter works">
-                    {SECTOR_FILTERS.map((item) => (
+              <div className="mt-12">
+                <h3 className="font-display text-2xl font-semibold text-navy">How the work is engaged</h3>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {MODELS.map((model) => (
+                    <li key={model.title} className="overflow-hidden rounded-lg border border-line bg-paper">
+                      <img
+                        src={model.image}
+                        alt=""
+                        width={960}
+                        height={640}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-44 w-full object-cover"
+                      />
                       <button
-                        key={item}
                         type="button"
-                        role="tab"
-                        aria-selected={filter === item}
-                        onClick={() => setFilter(item)}
-                        className={`rounded-full px-3 py-2 text-sm font-semibold transition ${
-                          filter === item ? "bg-navy text-on-navy" : "bg-paper text-navy ring-1 ring-line hover:ring-navy/40"
+                        onClick={() => chooseService(model.title)}
+                        className={`w-full px-4 py-3 text-left text-sm font-semibold ${
+                          service === model.title ? "bg-navy text-on-navy" : "text-navy"
                         }`}
                       >
-                        {item}
+                        {model.title}
                       </button>
-                    ))}
-                  </div>
-                </div>
-                <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {visibleSectors.map((sector) => {
-                    const active = service === sector.title;
-                    return (
-                      <li key={sector.title}>
-                        <article className="overflow-hidden rounded-lg border border-line bg-paper">
-                          <img src={sector.image} alt="" width={960} height={640} loading="lazy" decoding="async" className="h-44 w-full object-cover" />
-                          <div className="p-4">
-                            <h4 className="font-display text-lg font-semibold text-navy">{sector.title}</h4>
-                            <p className="mt-1 text-sm leading-relaxed text-muted">{sector.blurb}</p>
-                            <button
-                              type="button"
-                              onClick={() => chooseService(sector.title)}
-                              className={`mt-4 inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold ${
-                                active ? "bg-gold text-navy" : "bg-card text-navy ring-1 ring-line"
-                              }`}
-                            >
-                              {active ? <Check className="h-4 w-4" /> : null}
-                              {active ? "In your brief" : "Add to brief"}
-                            </button>
-                          </div>
-                        </article>
-                      </li>
-                    );
-                  })}
+                    </li>
+                  ))}
                 </ul>
               </div>
             ) : null}
@@ -664,7 +691,7 @@ export function HomePage({ section }: { section?: DeskId }) {
               </p>
               <ul className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 {(showingProducts
-                  ? PHONE_LINES.find((line) => line.title.startsWith("SAKHI"))?.phones
+                  ? PHONE_LINES.find((line) => line.title.startsWith("INCHARA"))?.phones
                   : PHONE_LINES.find((line) =>
                       desk.id === "legal" ? line.title.startsWith("Legal") : line.title.startsWith("Construction"),
                     )?.phones
@@ -674,7 +701,7 @@ export function HomePage({ section }: { section?: DeskId }) {
                       href={whatsappHref(
                         item.tel,
                         showingProducts
-                          ? "Hello Nirmata Group, please share the price of the SAKHI Home Products."
+                          ? "Hello Nirmata Group, please share the price of the INCHARA Home Products."
                           : `${
                               PHONE_LINES.find((line) =>
                                 desk.id === "legal" ? line.title.startsWith("Legal") : line.title.startsWith("Construction"),
